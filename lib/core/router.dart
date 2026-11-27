@@ -6,6 +6,7 @@ import 'palette_state.dart';
 import 'theme.dart';
 import 'support_outbox.dart';
 import '../features/support/help_feedback_screen.dart';
+import '../features/assistant/assistant_screen.dart';
 import 'widgets/staggered_item.dart';
 
 // Экраны
@@ -98,6 +99,7 @@ final appRouter = GoRouter(
   observers: [_UsageObserver()],
   initialLocation: '/splash',
     routes: [
+    GoRoute(path: '/assistant', pageBuilder: (context, state) => _buildPage(state, const AssistantScreen())),
     GoRoute(path: '/help', pageBuilder: (context, state) => _buildPage(state, const HelpFeedbackScreen())),
     GoRoute(path: '/search', pageBuilder: (context, state) => _buildPage(state, const SearchScreen())),
     GoRoute(path: '/splash', pageBuilder: (context, state) => _buildPage(state, const SplashScreen())),
@@ -255,6 +257,14 @@ class MainMenuScreen extends StatelessWidget {
                 ),
               ),
                             const SizedBox(height: 16),
+              Center(
+                child: FilledButton.icon(
+                  onPressed: () => context.push('/assistant'),
+                  icon: const Icon(Icons.auto_awesome_outlined),
+                  label: const Text('AI Assistant'),
+                ),
+              ),
+              const SizedBox(height: 12),
               Center(
                 child: OutlinedButton.icon(
                   onPressed: () => context.push('/help'),

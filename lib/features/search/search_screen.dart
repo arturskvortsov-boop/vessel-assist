@@ -67,6 +67,7 @@ const List<_ScreenEntry> _catalog = [
   _ScreenEntry(title: 'Date & Time Stamper', subtitle: 'Add a date or time to photos', route: '/admin/date_time_stamper', icon: Icons.date_range_outlined, section: AppSection.admin),
   _ScreenEntry(title: 'Unit Converter', subtitle: 'Convert maritime and everyday units', route: '/admin/unit_converter', icon: Icons.swap_horiz, section: AppSection.admin),
   _ScreenEntry(title: 'Compress Photos', subtitle: 'Resize photos and adjust JPEG quality', route: '/admin/compress_photos', icon: Icons.photo_size_select_large_outlined, section: AppSection.admin),
+  _ScreenEntry(title: 'AI Assistant', subtitle: 'Maritime questions, emails & translation', route: '/assistant', icon: Icons.auto_awesome_outlined, section: AppSection.admin),
   _ScreenEntry(title: 'Compress PDF', subtitle: 'Create a smaller PDF copy', route: '/admin/compress_pdf', icon: Icons.picture_as_pdf_outlined, section: AppSection.admin),
   _ScreenEntry(title: 'Backup & Restore', subtitle: 'Save or load all app data', route: '/admin/backup', icon: Icons.cloud_sync, section: AppSection.admin),
 ];

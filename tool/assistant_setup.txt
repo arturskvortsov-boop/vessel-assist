@@ -1,0 +1,30 @@
+VESSEL ASSISTANT — GEMINI FREE TIER
+
+1. Create a Gemini API key in Google AI Studio. Keep the project on Free tier;
+   do not enable billing if paid requests are not intended.
+2. In the separate Vessel Assistant Apps Script project replace ALL Code.gs
+   with tool/assistant_api.gs, then save.
+3. Project Settings > Script Properties:
+   GEMINI_API_KEY: your Gemini key (server only)
+   GEMINI_MODEL: gemini-3.5-flash-lite
+   ASSISTANT_ACCESS_CODE: your pilot connection code
+   No application daily request cap. ASSISTANT_DAILY_LIMIT, assistant_day and
+   assistant_count are unused and may be removed.
+   Old OPENAI_* properties are not used and can be removed.
+4. Deploy > New deployment > Web app; Execute as Me; Access Anyone.
+   Authorize external requests. Copy the /exec web app URL.
+   For later updates edit the existing deployment and select New version.
+5. Configure the application at build time:
+   flutter build web --release --dart-define=VESSEL_ASSISTANT_URL=YOUR_EXEC_URL --dart-define=VESSEL_ASSISTANT_ACCESS_CODE=YOUR_PILOT_CODE
+   Use the same definitions for Android builds. No connection dialog is shown.
+   Never embed GEMINI_API_KEY in the app or commit it.
+   The embedded pilot code is extractable and is not individual authentication.
+6. Test a question and an email draft. Quota exhaustion shows a retry-later message;
+   there is no automatic fallback to a paid provider.
+
+Actual model availability and free quotas depend on the project. Check AI Studio
+rate limits before launch. Google and Apps Script quotas still apply.
+Google free-tier data terms depend on applicable region and account conditions;
+review them and the app privacy policy before public use. Avoid confidential data.
+No vessel documents, GPS or app calculators are connected to the model yet.
+Chat history stays in memory. Successful replies are cached up to one hour.
