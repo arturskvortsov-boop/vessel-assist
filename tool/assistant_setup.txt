@@ -28,3 +28,8 @@ Google free-tier data terms depend on applicable region and account conditions;
 review them and the app privacy policy before public use. Avoid confidential data.
 No vessel documents, GPS or app calculators are connected to the model yet.
 Chat history stays in memory. Successful replies are cached up to one hour.
+
+GitHub Pages pilot configuration: tool/assistant_build.json. The shared access
+code is public and extractable from the build. This is not individual user
+authentication. Gemini API keys remain in Apps Script properties only.
+Chat history is saved locally on the device.
