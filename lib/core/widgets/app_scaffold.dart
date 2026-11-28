@@ -65,7 +65,7 @@ class AppScaffold extends StatelessWidget {
     this.section = AppSection.bridge,
     this.maxWidth = 900,
     this.centerContent = true,
-    this.showHomeFab = true,
+    this.showHomeFab = false,
   });
 
     Widget _wrapBackground(Widget content) {

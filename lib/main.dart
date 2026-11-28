@@ -8,6 +8,7 @@ import 'core/router.dart';
 import 'core/support_outbox.dart';
 import 'core/widgets/global_clock.dart';
 import 'core/widgets/important_notice.dart';
+import 'core/widgets/global_quick_fab.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -104,7 +105,7 @@ class VesselApp extends StatelessWidget {
         // В вебе/PWA браузер сообщает «фантомные» safe-area отступы снизу,
         // из-за чего нижняя навигация висит выше края. На десктопном браузере
         // обнуляем нижние отступы полностью.
-        if (kIsWeb && MediaQuery.sizeOf(context).width >= 600) {
+                if (kIsWeb && MediaQuery.sizeOf(context).width >= 600) {
           content = MediaQuery(
             data: MediaQuery.of(context).copyWith(
               padding: EdgeInsets.zero,
@@ -113,7 +114,19 @@ class VesselApp extends StatelessWidget {
             child: content,
           );
         }
-        return content;
+
+        // Глобальная кнопка быстрого доступа (FAB с "лучами") — доступна
+        // на любом экране: ДОМОЙ, ПОИСК, ИИ, Дистанция, Мостик, Машина.
+        return Stack(
+          children: [
+            Positioned.fill(child: content),
+            const Positioned(
+              right: 0,
+              bottom: 0,
+              child: GlobalQuickFab(),
+            ),
+          ],
+        );
       },
     );
   }
