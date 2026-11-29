@@ -115,16 +115,14 @@ class VesselApp extends StatelessWidget {
           );
         }
 
-        // Глобальная кнопка быстрого доступа (FAB с "лучами") — доступна
-        // на любом экране: ДОМОЙ, ПОИСК, ИИ, Дистанция, Мостик, Машина.
+                        // Глобальная кнопка быстрого доступа (FAB с "лучами солнца") —
+        // доступна на любом экране: HOME, SEARCH, AI, PORT DISTANCE,
+        // BRIDGE, ENGINE. Занимает весь экран, чтобы кнопка могла
+        // плавно перемещаться из угла в центр при открытии.
         return Stack(
           children: [
             Positioned.fill(child: content),
-            const Positioned(
-              right: 0,
-              bottom: 0,
-              child: GlobalQuickFab(),
-            ),
+            const Positioned.fill(child: GlobalQuickFab()),
           ],
         );
       },
